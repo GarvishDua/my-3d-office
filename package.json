@@ -1,0 +1,15 @@
+{
+  "name": "my-3d-office",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "dev": "vite --open",
+    "check": "node scripts/check.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": { "three": "^0.188.0" },
+  "devDependencies": { "sharp": "^0.35.6", "vite": "^8.4.6" }
+}

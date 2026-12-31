@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>{{NAME}} | Walk into my office</title>
+    <meta name="description" content="{{ABOUT}}" />
+    <meta name="theme-color" content="#1a1210" />
+    <link rel="icon" href="{{ICON}}" />
+    <meta property="og:title" content="{{NAME}} | Walk into my office" />
+    <meta property="og:description" content="{{TITLE}}. Walk around, open the computer, look at the trophies, or beat my robot at table tennis." />
+    <meta property="og:image" content="{{SITE}}og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <style>html:root { --red: {{ACCENT}}; }</style>
+  </head>
+  <body>
+    <canvas id="c" aria-label="3D office"></canvas>
+    <div id="hud" hidden>
+      <div class="top">
+        <div class="brand"><b>{{NAME}}</b><span>{{TITLE}}</span></div>
+        <div class="btns"><button id="b-day" aria-label="Change day or night"></button><button id="b-snd" aria-label="Music on or off"></button><button id="b-map"><i></i><span>Places</span><em id="n-found"></em></button></div>
+      </div>
+      <div id="tag" hidden></div><div id="bubble" hidden></div><div id="stick"><i></i></div><button id="act" hidden></button>
+    </div>
+    <div id="vig"></div>
+    <div id="say" hidden><p></p></div>
+    <nav id="map" hidden aria-label="Places"></nav>
+    <section id="panel" hidden aria-live="polite"></section>
+    <div id="game" hidden></div>
+    <div id="toast" hidden></div>
+    <main id="intro">
+      <div class="in">
+        <p class="hi">{{HELLO}}</p>
+        <h1>Walk into<br />my office.</h1>
+        <p class="sub">My projects, trophies and photos are all in here. Look around, touch things.</p>
+        <button id="enter" disabled><span id="bar"></span><b id="el">Loading</b></button>
+        <a class="plain" href="?plain">Prefer a simple page?</a>
+        {{CREDIT}}
+      </div>
+    </main>
+    <noscript>{{NAME}}. {{TITLE}}. {{ABOUT}}</noscript>
+    <script type="module" src="./src/start.js"></script>
+  </body>
+</html>
