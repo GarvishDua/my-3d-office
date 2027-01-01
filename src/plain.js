@@ -2,6 +2,7 @@
 import {
   ABOUT,
   AWARDS,
+  BOOKING,
   CITY,
   CLIENTS,
   CONTACT,
@@ -40,5 +41,5 @@ ${sec("Wins", AWARDS.map((x) => `<article><h3>${e(x.title)}</h3><p>${e([x.when, 
 ${sec("What I do", SKILLS.map((s) => `<article><h3>${e(s.title)}</h3><p>${e(s.text)} ${e(s.tools)}</p></article>`).join(""))}
 ${sec("Photos", PHOTOS.length ? `<div class="pics">${PHOTOS.map((p) => (p.picture ? `<figure>${img(p.picture, p.text)}<figcaption>${e(p.text)}</figcaption></figure>` : "")).join("")}</div>` : "")}
 ${sec(SHELF.title, (SHELF.text ? `<p>${e(SHELF.text)}</p>` : "") + row(SHELF.buttons.map(([t, u]) => a(u, t, "alt")).join("")))}
-${sec(CONTACT.title, `<p>${e(CONTACT.text)}</p>` + row(a(LINKS.booking, "Book a call") + a(LINKS.email, "Email me", "alt") + SOCIAL.map(([t, u]) => a(u, t, "alt")).join("")))}
+${sec(CONTACT.title, `<p>${e(CONTACT.text)}</p>` + (BOOKING.state === "soon" ? "<p>Online booking is coming soon.</p>" : "") + row(a(LINKS.booking, "Book a call") + a(LINKS.email, "Email me", "alt") + SOCIAL.map(([t, u]) => a(u, t, "alt")).join("")))}
 ${CREDIT ? `<footer><a href="https://garvishduaportfolio.vercel.app/?utm_source=3d-office-template" target="_blank" rel="noopener">Office by Garvish Dua</a></footer>` : ""}</main>`;

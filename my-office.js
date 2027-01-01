@@ -38,7 +38,10 @@ export default {
   /* delete the ones you do not have */
   links: {
     email: "hello@example.com",
-    booking: "https://example.com/book-a-call",
+    /* Calendly, Cal.com or Google Calendar: the calendar opens inside the office.
+       Any other booking link opens in a new tab.
+       "" = the office shows "Coming soon".  false = no booking at all */
+    booking: "",
     resume: "https://example.com/resume.pdf",
     website: "",
     github: "https://github.com/",

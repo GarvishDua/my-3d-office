@@ -12,7 +12,7 @@ import { makePC, makeTV } from "./screens.js";
 import { makeGame } from "./game.js";
 import { push, path, useNav } from "./nav.js";
 import * as S from "./audio.js";
-import { show, hide, markAsk, e as esc } from "./panels.js";
+import { show, book, hide, markAsk, e as esc } from "./panels.js";
 import {
   ACCENT,
   AWARDS,
@@ -1046,6 +1046,7 @@ document.addEventListener("click", (e) => {
   if (b.closest("#hud,#map")) b.blur();
   if (d.go) go(d.go);
   else if (d.ask) ask(+d.ask);
+  else if ("book" in d) book();
   else if ("close" in d) close();
   else if (d.travel) travel(d.travel);
   else if ("reset" in d) {
@@ -1243,7 +1244,7 @@ canvas.addEventListener(
 );
 for (const t of ["touchstart", "touchmove", "touchend"]) canvas.addEventListener(t, (e) => e.cancelable && e.preventDefault(), { passive: false });
 function tapAt(e) {
-  if (ride) return;
+  if (ride || (open && $("panel").classList.contains("booking"))) return; /* a half-filled booking only closes with the X or Escape */
   const s = onPC(e.clientX, e.clientY);
   if (s) return go(s);
   if (s === null) return;

@@ -35,6 +35,22 @@ export const LINKS = {
   ...Object.fromEntries(Object.entries(L).map(([k, v]) => [k, url(v)])),
   email: mail ? (mail.startsWith("mailto:") ? mail : "mailto:" + mail) : "",
 };
+/* Booking: a link = it works, empty = "coming soon", false = no booking at all.
+   Only these sites let other pages show their calendar. Any other link opens in a new tab. */
+const shown = (u) => {
+  try {
+    const l = new URL(u),
+      h = l.hostname.replace(/^www\./, "");
+    if (h === "calendly.com" || h === "cal.com") return l.href;
+    if (h === "calendar.google.com" && l.pathname.includes("/appointments/")) {
+      l.pathname = l.pathname.replace(/\/u\/\d+/, "");
+      l.searchParams.set("gv", "true");
+      return l.href;
+    }
+  } catch {}
+  return "";
+};
+export const BOOKING = { state: LINKS.booking ? "live" : L.booking === false ? "off" : "soon", inside: shown(LINKS.booking) };
 const LABEL = {
   github: "GitHub",
   linkedin: "LinkedIn",
@@ -91,7 +107,7 @@ export const SHELF = {
     .filter((b) => b[1]),
 };
 const K = my.contact || {};
-export const CONTACT = { sign: txt(K.sign, "Call me."), small: txt(K.small), title: txt(K.title, "Let's talk"), text: txt(K.text) };
+export const CONTACT = { sign: txt(K.sign, "Call me."), small: BOOKING.state !== "live" && /book/i.test(txt(K.small)) ? (BOOKING.state === "soon" ? "Booking opens soon" : "") : txt(K.small), title: txt(K.title, "Let's talk"), text: txt(K.text) };
 
 const F = my.floor2 || {},
   open = F.open !== false && !!my.floor2;

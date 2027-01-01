@@ -2,6 +2,7 @@
 import {
   ABOUT,
   AWARDS,
+  BOOKING,
   CLIENTS,
   CONTACT,
   FIRST,
@@ -39,7 +40,31 @@ const nav = (id, L) => {
     : "";
 };
 const free = `<h2>This place is still free</h2><p>Something new will be here soon.</p>`;
-const talk = () => row(a(LINKS.booking, "Book a call"), a(LINKS.email, "Email me", LINKS.booking ? "alt" : ""));
+const talk = () =>
+  BOOKING.state === "live"
+    ? row(`<button class="go" data-book>Book a call</button>`, a(LINKS.email, "Email me", "alt"))
+    : row(a(LINKS.email, "Email me"), BOOKING.state === "soon" ? `<button class="go alt" data-book>Book a call<em>Soon</em></button>` : "");
+
+/* this month, as a picture only: nobody can pick a day until there is a real booking link */
+const month = () => {
+  const d = new Date(),
+    y = d.getFullYear(),
+    m = d.getMonth(),
+    lead = (new Date(y, m, 1).getDay() + 6) % 7,
+    days = new Date(y, m + 1, 0).getDate();
+  return `<div class="cal" aria-hidden="true"><b>${d.toLocaleDateString("en", { month: "long", year: "numeric" })}</b><div>${["M", "T", "W", "T", "F", "S", "S"].map((x) => `<i>${x}</i>`).join("")}${"<span></span>".repeat(lead)}${Array.from({ length: days }, (_, i) => `<span${i + 1 === d.getDate() ? ' class="now"' : ""}>${i + 1}</span>`).join("")}</div><strong>Coming soon</strong></div>`;
+};
+const booking = () => {
+  if (BOOKING.state !== "live")
+    return `<h2>Book a call</h2>${p(`${FIRST}'s calendar is not open yet.${LINKS.email ? " Until then, an email works." : ""}`)}${month()}${row(a(LINKS.email, "Email me"))}`;
+  if (!BOOKING.inside) return `<h2>Book a call</h2>${p("Pick a day and time that suits you. The calendar opens in a new tab.")}${row(a(LINKS.booking, "Open the calendar"))}`;
+  return `<h2>Book a call</h2><div class="frame"><p>Opening the calendar…</p><iframe src="${e(BOOKING.inside)}" title="Booking calendar"></iframe></div><p class="k"><a href="${e(LINKS.booking)}" target="_blank" rel="noopener">Calendar not showing? Open it in a new tab</a></p>`;
+};
+export const book = () => {
+  P.innerHTML = `<button class="x" data-close aria-label="Close">✕</button>` + booking();
+  P.classList.toggle("booking", !!BOOKING.inside);
+  P.scrollTop = 0;
+};
 
 export function html(id) {
   const [k, v] = id.split(":");
@@ -106,6 +131,7 @@ export function html(id) {
   return free;
 }
 export const show = (id) => {
+  P.classList.remove("booking");
   P.innerHTML = `<button class="x" data-close aria-label="Close">✕</button>` + html(id);
   P.hidden = false;
   P.scrollTop = 0;

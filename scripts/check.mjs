@@ -26,6 +26,7 @@ pic("photo", my.photo); pic("logo", my.logo); color("accent", my.accent); color(
 for (const k of ["skin", "hair", "capColor", "top", "trousers", "shoes"]) color("avatar." + k, my.avatar?.[k]);
 for (const [k, u] of Object.entries(my.links || {})) if (k !== "email") link("links." + k, u);
 if (my.links?.email && !/^(mailto:)?\S+@\S+\.\S+$/.test(my.links.email)) wrong.push("links.email is not an e-mail address");
+if (!my.links?.booking && my.links?.booking !== false) look.push('no booking link yet: the office shows "Coming soon". Add a Calendly, Cal.com or Google Calendar link to links.booking to switch it on');
 if (!my.links?.email && !my.links?.booking) look.push("no e-mail and no booking link: nobody can reach you");
 
 most("projects", my.projects, Infinity);

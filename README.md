@@ -29,7 +29,8 @@ Jobs, studies, volunteering (role, place, years):
 Skills:
 Clients (name, what I did for them, result):
 Testimonials (exact words, name, role):
-Links (e-mail, booking page, résumé, GitHub, LinkedIn, Instagram):
+Links (e-mail, résumé, GitHub, LinkedIn, Instagram):
+Booking link (Calendly, Cal.com or Google Calendar. Empty = "Coming soon"):
 How my character should look (skin, hair, glasses, cap, clothes):
 My favourite colour:
 Folder with my photos, screenshots and logos:
@@ -52,6 +53,17 @@ you can do yourself, and never ask me to edit code.
    only for what is missing, at most 5 short questions at a time. I can say
    "skip" to anything. Good questions: What are you most proud of? Who did you
    help, and what changed for them? Which pictures do you have?
+
+   Always ask about booking: "Do you have a link where people can book a call
+   with you, from Calendly, Cal.com or Google Calendar?"
+   - Yes: put it into links.booking. It must open the calendar of one meeting,
+     like https://calendly.com/my-name/30min
+   - No, but I want one: guide me one step at a time. Make a free Calendly or
+     Cal.com account, connect my calendar, set the hours I am free, make one
+     30-minute meeting, copy its link and give it to you
+   - Not now: leave links.booking empty. The office then shows "Coming soon".
+     I can add the link any time later
+   - I never want booking: set links.booking to false
 
 3. ONLY THE TRUTH
    Never invent projects, clients, numbers, awards, quotes or links. A
@@ -98,6 +110,8 @@ you can do yourself, and never ask me to edit code.
    Fix everything the check marks with ✗ and shorten what it calls long. Open the
    preview and, if you can, look at it yourself: the name on the wall, the
    computer, the trophies, the photos, the second floor, and once in phone size.
+   Press "Book a call" at the payphone and at the empty chair: my calendar must
+   open, or "Coming soon" if I gave no link.
    Then give me the preview link and ask what I want to change.
 
 7. PUT IT ONLINE, only after I say yes
@@ -141,6 +155,19 @@ npm run dev
 ```
 
 `npm run check` tells you about missing pictures and texts that are too long. Add `?plain` to the address to see the simple page for people who prefer to read.
+
+## Booking a call
+
+The payphone and the empty chair on the second floor both have a "Book a call" button. **You do not need a database, a server or any keys.** Your booking site saves the meetings and sends the emails.
+
+| `links.booking` in my-office.js | What visitors see |
+|---|---|
+| `""` (the default) | A calendar that says "Coming soon", and your email button |
+| A Calendly, Cal.com or Google Calendar link | Your real calendar, inside the office |
+| Any other booking link | A button that opens your calendar in a new tab |
+| `false` | No booking, only your email button |
+
+To switch it on, paste your link, for example `booking: "https://calendly.com/my-name/30min"`, and publish again. For Google Calendar use the long link that starts with `https://calendar.google.com/`.
 
 ## Good to know
 
